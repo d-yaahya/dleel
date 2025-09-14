@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <title>DLEEL</title>
+</head>
+    <body>
+        <header>
+            <!-- الناف بار -->
+            <nav id="mainNavbar" class="navbar navbar-expand-lg ">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="index.html">
+                    <img class="logo" src="./img/logo/لوقو-دليل.png" alt="logo">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll" >
+                    <span><i class="fa-solid fa-chart-bar"></i></span>
+                </button>
+                    <div class="collapse navbar-collapse" id="navbarScroll">
+                        <ul class="navbar-nav me-auto my-2 my-lg-0 navbar-nav-scroll" >
+                            <li class="nav-item">
+                            <a class="nav-link active" href="#">دليل المهن</a>
+                            </li>
+                            <li class="nav-item">
+                            <a class="nav-link" href="#">دليل الشركات</a>
+                            </li>
+                            <li class="nav-item">
+                            <a class="nav-link " href="#">تواصل معنا</a>
+                            </li>
+                        </ul>
+                            <form class="d-flex align-items-center flex-column flex-md-row gap-2" role="search">
+                                <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#loginModal">
+                                تسجيل الدخول
+                                </button>
+                                <div class="d-flex w-100">
+                                    <input class="form-control me-2" type="search" placeholder="ابحث هنا" aria-label="Search" />
+                                        <button class="btn btn-outline-success" type="submit">البحث</button>
+                                </div>
+                            </form>
+                </div>
+            </div>
+            </nav>
+            <!-- نافذه تسجيل الدخول -->
+            <div class="modal fade" id="loginModal">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content shadow-lg border-0 rounded-4">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title w-100 text-center fw-bold" id="loginModalLabel">تسجيل الدخول</h5>
+                    <button type="button" class="btn-close position-absolute start-0 m-3" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">البريد الإلكتروني</label>
+                        <input type="email" class="form-control" id="email" placeholder="example@email.com" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">كلمة المرور</label>
+                        <input type="password" class="form-control" id="password" placeholder="••••••••" required>
+                    </div>
+                    <div class="mb-3 text-end">
+                        <a href="#" class="text-decoration-none">نسيت كلمة المرور؟</a>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">دخول</button>
+                    </form>
+                </div>
+                <div class="modal-footer border-0 justify-content-center">
+                    <small>
+                    ليس لديك حساب؟
+                    <a href="#" class="text-primary text-decoration-none" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#registerTypeModal">سجل الآن</a>
+                    </small>
+                </div>
+                </div>
+            </div>
+            </div>
+            <!-- اختيار نوع الحساب -->
+                <div class="modal fade" id="registerTypeModal" tabindex="-1" aria-labelledby="registerTypeLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content rounded-4 p-3">
+                    <div class="modal-header border-0">
+                        <h5 class="modal-title w-100 text-center fw-bold" id="registerTypeLabel">اختر نوع الحساب</h5>
+                        <button type="button" class="btn-close position-absolute start-0 m-3" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body text-center">
+                        <p>هل أنت مهني تعرض خدماتك أم تبحث عن خدمة؟</p>
+                        <div class="d-flex flex-column gap-3">
+                        <button class="btn btn-outline-primary" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#registerProfessionalModal">حساب مهني 👨‍🔧</button>
+                        <button class="btn btn-outline-success" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#registerClientModal">طالب خدمة 🙋‍♂️</button>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+                <!-- تسجيل حساب مهني -->
+                <div class="modal fade" id="registerProfessionalModal" tabindex="-1" aria-labelledby="registerProfessionalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content rounded-4 p-4">
+                    <div class="modal-header border-0">
+                        <h5 class="modal-title w-100 text-center fw-bold" id="registerProfessionalLabel">تسجيل حساب مهني</h5>
+                        <button type="button" class="btn-close position-absolute start-0 m-3" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form>
+                        <div class="mb-3">
+                            <label class="form-label">الاسم الكامل</label>
+                            <input type="text" class="form-control" placeholder="أدخل اسمك الكامل" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">المهنة</label>
+                            <input type="text" class="form-control" placeholder="مثل: كهربائي، سباك، نجار..." required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">رقم الجوال</label>
+                            <input type="tel" class="form-control" placeholder="05xxxxxxxx" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">البريد الإلكتروني</label>
+                            <input type="email" class="form-control" placeholder="example@email.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">كلمة المرور</label>
+                            <input type="password" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">إنشاء الحساب</button>
+                        </form>
+                    </div>
+                    </div>
+                </div>
+                </div>
+                <!-- تسجيل طالب خدمة -->
+                <div class="modal fade" id="registerClientModal" tabindex="-1" aria-labelledby="registerClientLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content rounded-4 p-4">
+                    <div class="modal-header border-0">
+                        <h5 class="modal-title w-100 text-center fw-bold" id="registerClientLabel">تسجيل كطالب خدمة</h5>
+                        <button type="button" class="btn-close position-absolute start-0 m-3" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form>
+                        <div class="mb-3">
+                            <label class="form-label">الاسم الكامل</label>
+                            <input type="text" class="form-control" placeholder="أدخل اسمك" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">رقم الجوال</label>
+                            <input type="tel" class="form-control" placeholder="05xxxxxxxx" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">البريد الإلكتروني</label>
+                            <input type="email" class="form-control" placeholder="example@email.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">كلمة المرور</label>
+                            <input type="password" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">إنشاء الحساب</button>
+                        </form>
+                    </div>
+                    </div>
+                </div>
+                </div>
+
+
+
+        </header>
+            <main>
+                <!-- السلايدر المتحرك -->
+                <section class="sider"> 
+                    <div id="carouselExtryampleIndicators" class="carousel slide">
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#carouselExtryampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                            <button type="button" data-bs-target="#carouselExtryampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                            <button type="button" data-bs-target="#carouselExtryampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                        </div>
+                            <div class="carousel-inner">
+                                <div class="carousel-item active">
+                                    <img src="./img/Banner/10.png" class="d-block w-100" alt="...">
+                                </div>
+                            <div class="carousel-item">
+                                <img src="./img/Banner/1.jpg" class="d-block w-100" alt="...">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="./img/Banner/2.jpg" class="d-block w-100" alt="...">
+                            </div>
+                            </div>
+                                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExtryampleIndicators" data-bs-slide="prev">
+                                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                    <span class="visually-hidden">Previous</span>
+                                </button>
+                                <button class="carousel-control-next" type="button" data-bs-target="#carouselExtryampleIndicators" data-bs-slide="next">
+                                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                    <span class="visually-hidden">Next</span>
+                                </button>
+                    </div>
+                </section>
+                <!-- عنصر البحث والفلتر -->
+                <section class="search-section py-4">
+                    <div class="container">
+                        <div class="row g-2 align-items-center justify-content-center">
+                            <!-- حقل البحث -->
+                            <div class="col-md-5">
+                                <input type="text" class="form-control" placeholder="ابحث عن مهنة، نشاط، اسم شركة...">
+                            </div>
+                            <!-- اختيار المنطقة -->
+                            <div class="col-md-3">
+                                <select class="form-select">
+                                <option selected disabled>اختر المنطقة</option>
+                                <option>الرياض</option>
+                                <option>جدة</option>
+                                <option>مكة</option>
+                                <option>الدمام</option>
+                                </select>
+                            </div>
+                            <!-- زر البحث -->
+                            <div class="col-md-2">
+                                <button class="btn btn-primary w-100">ابحث</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- البطاقات -->
+                <div class="card">
+                    
+                <div class="professional-card">
+                    <!-- الأعمال السابقة -->
+                    <div class="card-section works">
+                        <a href="page-of-works.html" class="works-link">
+                        <h4>أعمال سابقة</h4>
+                        </a>
+                        <div class="works-slider">
+                        <div class="slide"><img src="./img/works/1.jpg" alt="عمل 1"></div>
+                        <div class="slide"><img src="./img/works/2.jpg" alt="عمل 2"></div>
+                        <div class="slide"><img src="./img/works/3.jpg" alt="عمل 3"></div>
+                        </div>
+                        <p class="pra-1">
+                        <strong>منطقة العمل:</strong> الرياض
+                        </p>
+
+                    </div>
+
+                    <!-- التقييم والتعليقات -->
+                    <div class="card-section details">
+                        <div class="rating">⭐ ⭐ ⭐ ⭐ ⭐</div>
+                        <div class="comments">
+                        <h5>تعليقات العملاء</h5>
+                        <p><strong>سعيد:</strong> عمل ممتاز وسريع في التنفيذ.</p>
+                        <p><strong>منى:</strong> أنصح به بشدة، محترف وموثوق.</p>
+                        </div>
+                        <p class="summary">سباك مع خبرة 10 سنوات في إصلاحات المياه المنزلية والصحية.</p>
+                    </div>
+
+                    <!-- الصورة والمهنة -->
+                    <div class="card-section profile">
+                        <div class="profession">سباك</div>
+                        <img src="./img/Personal/3.jpg" alt="صورة أحمد محمد">
+                        <h3>أحمد محمد</h3>
+                        <div style="margin-top: 10px; text-align: center;">
+                        <a href="#" class="btn btn-primary btn-sm" style="margin: 3px;">طلب خدمة</a>
+                        <a href="#" class="btn btn-outline-secondary btn-sm" style="margin: 3px;">عرض الملف</a>
+                        <a href="tel:0500000000" class="btn btn-success btn-sm" style="margin: 3px;">تواصل معه</a>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="professional-card">
+                    <!-- الأعمال السابقة -->
+                    <div class="card-section works">
+                        <a href="page-of-works.html" class="works-link">
+                        <h4>أعمال سابقة</h4>
+                        </a>
+                        <div class="works-slider">
+                        <div class="slide"><img src="./img/works/4.jpg" alt="عمل 1"></div>
+                        <div class="slide"><img src="./img/works/5.jpg" alt="عمل 2"></div>
+                        
+                        </div>
+                        <p class="pra-1">
+                        <strong>منطقة العمل:</strong> خميس مشيط
+                        </p>
+
+                    </div>
+
+                    <!-- التقييم والتعليقات -->
+                    <div class="card-section details">
+                        <div class="rating">⭐ ⭐ ⭐ ⭐ ⭐</div>
+                        <div class="comments">
+                        <h5>تعليقات العملاء</h5>
+                        <p><strong>احمد:</strong> عمل ممتاز وسريع في التنفيذ.</p>
+                        <p><strong>خالد:</strong> أنصح به بشدة، محترف وموثوق.</p>
+                        </div>
+                        <p class="summary">كربائي مع خبرة 5 سنوات في إصلاحات المنازل .</p>
+                    </div>
+
+                    <!-- الصورة والمهنة -->
+                    <div class="card-section profile">
+                        <div class="profession">كهربائي</div>
+                        <img src="./img/Personal/4.jpg" alt="صورة أحمد محمد">
+                        <h3>يونس </h3>
+                        <div style="margin-top: 10px; text-align: center;">
+                        <a href="#" class="btn btn-primary btn-sm" style="margin: 3px;">طلب خدمة</a>
+                        <a href="#" class="btn btn-outline-secondary btn-sm" style="margin: 3px;">عرض الملف</a>
+                        <a href="tel:0500000000" class="btn btn-success btn-sm" style="margin: 3px;">تواصل معه</a>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="professional-card">
+                    <!-- الأعمال السابقة -->
+                    <div class="card-section works">
+                        <a href="page-of-works.html" class="works-link">
+                        <h4>أعمال سابقة</h4>
+                        </a>
+                        <div class="works-slider">
+                        <div class="slide"><img src="./img/works/7.jpeg" alt="عمل 1"></div>
+                        <div class="slide"><img src="./img/works/8.jpg" alt="عمل 2"></div>
+                        <div class="slide"><img src="./img/works/9.jpg" alt="عمل 3"></div>
+                        </div>
+                        <p class="pra-1">
+                        <strong>منطقة العمل:</strong> جيزان
+                        </p>
+
+                    </div>
+
+                    <!-- التقييم والتعليقات -->
+                    <div class="card-section details">
+                        <div class="rating">⭐ ⭐ ⭐ ⭐ ⭐</div>
+                        <div class="comments">
+                        <h5>تعليقات العملاء</h5>
+                        <p><strong>جبران:</strong> عمل ممتاز وسريع في التنفيذ.</p>
+                        <p><strong>شوعي:</strong> أنصح به بشدة، محترف وموثوق.</p>
+                        </div>
+                        <p class="summary">ميكانيكي مع خبرة 10 سنوات في إصلاحات السيارات.</p>
+                    </div>
+
+                    <!-- الصورة والمهنة -->
+                    <div class="card-section profile">
+                        <div class="profession">ميكانيكي</div>
+                        <img src="./img/Personal/6.jpg" alt="صورة أحمد محمد">
+                        <h3>وليد أحمد</h3>
+                        <div style="margin-top: 10px; text-align: center;">
+                        <a href="#" class="btn btn-primary btn-sm" style="margin: 3px;">طلب خدمة</a>
+                        <a href="#" class="btn btn-outline-secondary btn-sm" style="margin: 3px;">عرض الملف</a>
+                        <a href="tel:0500000000" class="btn btn-success btn-sm" style="margin: 3px;">تواصل معه</a>
+                        </div>
+
+                    </div>
+                </div>
+                </div>
+
+                <!-- بطاقة شركة خدمات -->
+                <div class="profile-card">
+                <div class="profile-header">
+                    <div class="profile-image">
+                    <img src="./img/company/1.png" alt="لوجو الشركة">
+                    </div>
+                    <div class="profile-info">
+                    <span class="category-badge green">شركة خدمات</span>
+                    <h3 class="name">شركة الراية الذهبية</h3>
+                    <p class="description">خبرة أكثر من 15 سنة في تقديم الحلول المنزلية والمكتبية.</p>
+                    </div>
+                </div>
+
+                <div class="rating-section">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <strong class="rating-title">تقييم العملاء</strong>
+                    <p class="review">خدمة ممتازة وملتزمين بالمواعيد. جودة عالية، وتعامل راقٍ. أنصح بالتعامل معهم بشدة.</p>
+                </div>
+
+                <div class="card-footer">
+                    <a href="#" class="btn btn-request">طلب خدمة</a>
+                    <a href="#" class="btn btn-contact">تواصل معنا</a>
+                </div>
+                </div>
+                <!-- بطاقة مفردة اخيرة -->
+                <div class="professional-card">
+                    <!-- الأعمال السابقة -->
+                    <div class="card-section works">
+                        <a href="page-of-works.html" class="works-link">
+                        <h4>أعمال سابقة</h4>
+                        </a>
+                        <div class="works-slider">
+                        <div class="slide"><img src="./img/works/7.jpeg" alt="عمل 1"></div>
+                        <div class="slide"><img src="./img/works/8.jpg" alt="عمل 2"></div>
+                        <div class="slide"><img src="./img/works/9.jpg" alt="عمل 3"></div>
+                        </div>
+                        <p class="pra-1">
+                        <strong>منطقة العمل:</strong> جيزان
+                        </p>
+
+                    </div>
+
+                    <!-- التقييم والتعليقات -->
+                    <div class="card-section details">
+                        <div class="rating">⭐ ⭐ ⭐ ⭐ ⭐</div>
+                        <div class="comments">
+                        <h5>تعليقات العملاء</h5>
+                        <p><strong>جبران:</strong> عمل ممتاز وسريع في التنفيذ.</p>
+                        <p><strong>شوعي:</strong> أنصح به بشدة، محترف وموثوق.</p>
+                        </div>
+                        <p class="summary">ميكانيكي مع خبرة 10 سنوات في إصلاحات السيارات.</p>
+                    </div>
+
+                    <!-- الصورة والمهنة -->
+                    <div class="card-section profile">
+                        <div class="profession">ميكانيكي</div>
+                        <img src="./img/Personal/6.jpg" alt="صورة أحمد محمد">
+                        <h3>وليد أحمد</h3>
+                        <div style="margin-top: 10px; text-align: center;">
+                        <a href="#" class="btn btn-primary btn-sm" style="margin: 3px;">طلب خدمة</a>
+                        <a href="#" class="btn btn-outline-secondary btn-sm" style="margin: 3px;">عرض الملف</a>
+                        <a href="tel:0500000000" class="btn btn-success btn-sm" style="margin: 3px;">تواصل معه</a>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- زر عرض المزيد -->
+                <div class="more-btn-center">
+                <a href="#" class="btn-more">عرض المزيد</a>
+                </div>
+            </main>
+    
+        
+            <!-- الفوتر -->
+            <footer class="footer">
+                <div class="footer-container">
+                    <div class="footer-logo">
+                    <h2>دليل المهن</h2>
+                    <p>دليلك الشامل لاختيار افضل العمالة</p>
+                    </div>
+                    <!-- الروابط الصفحات -->
+                    <div class="footer-links">
+                    <h4>روابط مهمة</h4>
+                    <ul>
+                        <li><a href="#">الرئيسية</a></li>
+                        <li><a href="#">عن الموقع</a></li>
+                        <li><a href="#">تواصل معنا</a></li>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                    </ul>
+                    </div>
+                    <!-- وسائل التواصل الاجتماعي -->
+                    <div class="footer-social">
+                    <h4>تابعنا</h4>
+                    <ul>
+                        <li><a href="#" aria-label="TikTok">TikTok</a></li>
+                        <li><a href="#" aria-label="Snapchat">Snapchat</a></li>
+                        <li><a href="#" aria-label="Instagram">Instagram</a></li>
+                        <li><a href="#" aria-label="X">X (Twitter)</a></li>
+                    </ul>
+                    </div>
+            </div>
+            <!-- جميع الحقوق محفوظة -->
+            <div class="footer-bottom">
+                <p>&copy; <span id="year"></span> دليل المهن. جميع الحقوق محفوظة.</p>
+            </div>
+            </footer>
+    </body>
+</html>

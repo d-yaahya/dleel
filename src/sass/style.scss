@@ -1,0 +1,449 @@
+@use 'variables' as *;
+@use "~swiper/css" as *;
+@use "sass:color";
+
+* {
+    padding: 0;
+    margin: 0;
+}
+body {
+    font-family: 'Noto Kufi Arabic', sans-serif;
+    direction: rtl;
+}
+
+// النـاف بار الرئيسي
+header {
+
+    #mainNavbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: $navbar-height;
+    z-index: 1050;
+    background-color: white;
+    color: $navbar-text-color;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease;
+
+    .navbar {
+        &-brand img {
+        height: 45px;
+        transition: transform 0.3s ease;
+            }
+        &-collapse {
+        transition: color 0.3s ease;
+        a:hover {
+            color: $primary;
+                }   
+            }
+         &-collapse.show {
+        background: #fcfcfc; 
+        .nav-item {
+            margin-right: 50px;
+            }
+        }
+    }
+    
+
+    .nav-link {
+        color: $navbar-text-color;
+        font-weight: 500;
+
+        &:hover {
+        color: color.adjust($navbar-text-color, $lightness: -20%);
+        }
+    }
+
+    // عند التمرير
+    &.scrolled {
+        background-color: $navbar-bg-scrolled;
+        box-shadow: $navbar-shadow;
+        backdrop-filter: blur(10px);
+    }
+    
+   
+    }
+    // خصائص تسجيل الدخول والتسجيل 
+    .modal-content {
+        background-color: #fff;
+        padding: 30px 25px;
+        border-radius: 15px;
+        }
+
+        .modal-title {
+        font-size: 1.5rem;
+        color: #333;
+        }
+
+        .form-control:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+        }
+
+        // خصائص البحث
+        .search-section {
+            margin-top: 50px;
+            background-color: #f9f9f9;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+
+        input,select {
+            height: 48px;
+            font-size: 16px;
+        }
+
+        button {
+            height: 48px;
+            font-size: 16px;
+        }
+        }
+
+
+}
+
+// السلايدر المتحرك
+section {
+    
+        .carousel-indicators [data-bs-target] {
+            position: relative;
+            border-radius: 25%;
+            height: 10px;
+            bottom: -50px;
+               background-color: #000000 !important;
+        }
+    }
+
+// البطاقات 
+.professional-card {
+  display: flex;
+  flex-direction: row-reverse; // ← عكس الاتجاه
+  justify-content: space-between;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 16px;
+  gap: 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  max-width: 900px;
+  margin: 20px auto;
+  direction: rtl; // ← دعم اللغة العربية
+
+  .card-section {
+    flex: 1;
+  }
+
+  .profile {
+    text-align: center;
+
+    .profession {
+      border: 2px solid #2a9d8f;
+      color: #2a9d8f;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 14px;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+
+    img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 2px solid #2a9d8f;
+      object-fit: cover;
+      margin-bottom: 8px;
+    }
+
+    h3 {
+      font-size: 18px;
+      color: #264653;
+      margin: 0;
+    }
+  }
+
+  .details {
+    text-align: right;
+
+    .rating {
+      font-size: 18px;
+      color: #f4a261;
+      margin-bottom: 10px;
+    }
+
+    .comments {
+      background-color: #f8f9fa;
+      padding: 8px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+
+      h5 {
+        color: #2a9d8f;
+        font-weight: bold;
+        margin-bottom: 6px;
+      }
+
+      p {
+        font-size: 14px;
+        margin: 0 0 4px;
+      }
+
+      strong {
+        color: #264653;
+      }
+    }
+
+    .summary {
+      font-size: 14px;
+      color: #444;
+      margin-top: 8px;
+    }
+  }
+
+  .works {
+    text-align: right;
+    .pra-1 {
+        margin-top: 8px;
+         font-size: 14px;
+          color: #af0303;
+            }
+    &-link {
+        text-decoration: none;
+        h4 {
+            color: #2a9d8f;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+    }
+    &-slider {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+
+      .slide {
+        flex: 0 0 auto;
+        scroll-snap-align: start;
+        width: 80px;
+        height: 80px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        overflow: hidden;
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+      }
+
+      &::-webkit-scrollbar {
+        height: 6px;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: #ccc;
+        border-radius: 3px;
+      }
+    }
+  }
+}
+
+
+/* تنسيق البطاقة */
+.profile {
+    &-card {
+        width: 100%;
+        max-width: 700px;
+        margin: 20px auto;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        padding: 15px;
+        background-color: $background-color;
+        font-family: 'Arial', sans-serif;
+        direction: rtl;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    &-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+        }
+    &-image img {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        margin-left: 15px;
+        border: 1px solid #ccc;
+        }
+    &-info .category-badge {
+        display: inline-block;
+        font-size: 13px;
+        padding: 2px 8px;
+        border-radius: 6px;
+        margin-bottom: 5px;
+        color: #fff;
+    }
+}
+
+.category-badge.green {
+  background-color: #28a745;
+}
+
+.name {
+  margin: 0;
+  font-size: 18px;
+  color: #333;
+}
+
+.description {
+  margin: 5px 0 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.rating-section {
+  margin-top: 10px;
+}
+
+.stars {
+  font-size: 16px;
+  color: #f4c150;
+}
+
+.rating-title {
+  display: block;
+  font-weight: bold;
+  color: #28a745;
+  margin-top: 5px;
+}
+
+.review {
+  font-size: 14px;
+  color: #444;
+  margin-top: 5px;
+}
+
+.card-footer {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  
+  display: inline-block;
+  font-weight: bold;
+  text-align: center;
+
+    &-request {
+        background-color: #007bff;
+    }
+    &-request:hover {
+        background-color: #0056b3;
+    }
+    &-contact {
+        background-color: #28a745;
+    }
+    &-contact:hover {
+        background-color: #1e7e34;
+    }
+
+
+}
+
+
+
+
+
+
+
+
+//زر المزيد
+.more-btn-center {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.btn-more {
+  background-color: #6c757d;
+  color: #fff;
+  padding: 10px 25px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: bold;
+  display: inline-block;
+  transition:  0.3s ease;
+
+    &:hover {
+        background-color: #5a6268;
+    }
+}
+
+
+
+
+.footer {
+  background-color: #1a1a1a;
+  color: #f0f0f0;
+  padding: 40px 20px 20px;
+  font-family: "Tajawal", sans-serif;
+
+  &-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 30px;
+    max-width: 1200px;
+    margin: auto;
+
+    > div {
+      flex: 1 1 250px;
+    }
+
+    h4 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+
+      li {
+        margin-bottom: 8px;
+
+        a {
+          text-decoration: none;
+          color: #cccccc;
+          transition: color 0.3s ease;
+
+          &:hover {
+            color: #00bcd4;
+          }
+        }
+      }
+    }
+  }
+     &-logo h2 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            color: #d40000;
+        }
+        &-bottom {
+            text-align: center;
+            border-top: 1px solid #333;
+            margin-top: 30px;
+            padding-top: 15px;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+}
+
+

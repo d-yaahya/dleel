@@ -1,0 +1,43 @@
+$black:#0F0E0E;
+$red-bold:#541212;
+$primary: #468A9A;
+$white-1:#EEEEEE;
+$red:#E62727;
+$secondary-color: #2ecc71;
+$beige:#FFD66B ;
+$background-color: #ebe4e4;
+$navbar-height: 70px;
+$navbar-bg-initial: transparent;
+$navbar-bg-scrolled: rgba(255, 255, 255, 0.3);
+$navbar-text-color: #000;
+$navbar-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+
+// 🔠 الخطوط
+@font-face {
+  font-family: 'Noto Kufi Arabic';
+  src: url('../fonts/NotoKufiArabic-Black.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Noto Kufi Arabic';
+  src: url('../fonts/NotoKufiArabic-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Noto Kufi Arabic';
+  src: url('../fonts/NotoKufiArabic-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Noto Kufi Arabic VF';
+  src: url('../fonts/NotoKufiArabic-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+}
+
